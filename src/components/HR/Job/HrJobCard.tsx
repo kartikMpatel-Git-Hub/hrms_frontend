@@ -217,7 +217,7 @@ function HrJobCard({ job, idx, handleDelete,handleReferred,handleShare,isComplet
             <TableCell>{job.jobRole}</TableCell>
             <TableCell>{job.isActive ? <span className="text-green-600 font-semibold">Active</span> : <span className="text-red-500 font-semibold">Inactive</span>}</TableCell>
             <TableCell>{job.place}</TableCell>
-            <TableCell className="grid grid-cols-3 gap-2">
+            <TableCell className="flex gap-3">
                 <Button onClick={() => navigator(`./${job.id}`)}><Eye /></Button>
                 <Dialog open={open} onOpenChange={setOpen}>
                     <DialogTrigger asChild>
@@ -268,125 +268,130 @@ function HrJobCard({ job, idx, handleDelete,handleReferred,handleShare,isComplet
                     </DialogContent>
                 </Dialog>
                 <Button onClick={() => handleDelete(job.id)}><Trash /></Button>
-                <Dialog>
-                    <DialogTrigger asChild>
-                        <Button variant="default" title='Share Job' disabled={!job.isActive}>
-                            <Send />
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-sm">
-                        <DialogHeader>
-                            <DialogTitle className='flex'><Send className='w-4 h-5 mr-1' />SHARE JOB</DialogTitle>
-                            <DialogDescription>
-                                Enter Email to whom you want to share this job
-                            </DialogDescription>
-                        </DialogHeader>
-                        <div>
-                            <Field>
-                                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                                    <ALargeSmall className="w-4 h-4" />Travel Title
-                                </FieldLabel>
-                                <Input
-                                    placeholder="Enter Email to whom you want to share"
-                                    required
-                                    name="Title"
-                                    value={shareEmail}
-                                    onChange={(e) => setShareEmail(e.target.value)}
-                                />
-                            </Field>
-                        </div>
-                        <DialogFooter>
-                            <div className='mt-2 '>
-                                <Button onClick={handleShareSubmit} disabled={isPending}><Send /> Send</Button>
-                            </div>
-                        </DialogFooter>
-                        {
-                            error &&
-                            <div className='text-sm text-red-600'>
-                                {error}
-                            </div>
-                        }
-                    </DialogContent>
-                </Dialog>
-                <Dialog>
-                    <DialogTrigger asChild>
-                        <Button variant="default" title='Refere' disabled={!job.isActive}>
-                            <LucideUserPlus />
-                        </Button>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-sm">
-                        <DialogHeader>
-                            <DialogTitle className='flex'><LucideUserPlus className='w-4 h-5 mr-1' />REFERRE JOB</DialogTitle>
-                            <DialogDescription>
-                                Enter Detail to whom you want to Referre
-                            </DialogDescription>
-                        </DialogHeader>
-                        <div className='flex flex-col gap-2'>
-                            <Field>
-                                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                                    <User className="w-4 h-4" />Referre Person Name
-                                </FieldLabel>
-                                <Input
-                                    placeholder="Enter Name of Person you want to Referre"
-                                    required
-                                    name="ReferedPersonName"
-                                    value={referenceRequest.ReferedPersonName}
-                                    onChange={handleInputChangeForReferral}
-                                />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                                    <Mail className="w-4 h-4" />Referre Person Email
-                                </FieldLabel>
-                                <Input
-                                    placeholder="Enter Email of Person you want to Referre"
-                                    required
-                                    name="ReferedPersonEmail"
-                                    value={referenceRequest.ReferedPersonEmail}
-                                    onChange={handleInputChangeForReferral}
-                                />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                                    <Text className="w-4 h-4" />Note*
-                                </FieldLabel>
-                                <Textarea
-                                    placeholder="Enter Detail About this person"
-                                    required
-                                    name="Note"
-                                    value={referenceRequest.Note}
-                                    onChange={handleInputChangeForReferral}
-                                />
-                            </Field>
-                            <Field>
-                                <FieldLabel htmlFor="checkout-7j9-card-name-43j">
-                                    <File className="w-4 h-4" />Upload CV*
-                                </FieldLabel>
-                                <Input
-                                    type='file'
-                                    accept=".pdf,application/pdf"
-                                    onChange={handleFileChange}
-                                />
-                                {fileError && <p className="mt-1 text-sm text-red-500">{fileError}</p>}
-                                {cv && <p className="mt-1 text-sm text-green-600">✓ {cv.name}</p>}
-                            </Field>
-                            <DialogFooter>
-                                <div className='mt-2 '>
-                                    <Button onClick={handleReferredSubmit} disabled={isPending}>
-                                        <Send /> Send
-                                    </Button>
+                {
+                    job.isActive &&
+                    <>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="default" title='Share Job' disabled={!job.isActive}>
+                                    <Send />
+                                </Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-sm">
+                                <DialogHeader>
+                                    <DialogTitle className='flex'><Send className='w-4 h-5 mr-1' />SHARE JOB</DialogTitle>
+                                    <DialogDescription>
+                                        Enter Email to whom you want to share this job
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div>
+                                    <Field>
+                                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                                            <ALargeSmall className="w-4 h-4" />Travel Title
+                                        </FieldLabel>
+                                        <Input
+                                            placeholder="Enter Email to whom you want to share"
+                                            required
+                                            name="Title"
+                                            value={shareEmail}
+                                            onChange={(e) => setShareEmail(e.target.value)}
+                                        />
+                                    </Field>
                                 </div>
-                            </DialogFooter>
-                            <div>
+                                <DialogFooter>
+                                    <div className='mt-2 '>
+                                        <Button onClick={handleShareSubmit} disabled={isPending}><Send /> Send</Button>
+                                    </div>
+                                </DialogFooter>
                                 {
-                                    errors.map(e => (
-                                        <p className='text-red-600 text-sm'>{e}</p>
-                                    ))
+                                    error &&
+                                    <div className='text-sm text-red-600'>
+                                        {error}
+                                    </div>
                                 }
-                            </div>
-                        </div>
-                    </DialogContent>
-                </Dialog>
+                            </DialogContent>
+                        </Dialog>
+                        <Dialog>
+                            <DialogTrigger asChild>
+                                <Button variant="default" title='Refere' disabled={!job.isActive}>
+                                    <LucideUserPlus />
+                                </Button>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-sm">
+                                <DialogHeader>
+                                    <DialogTitle className='flex'><LucideUserPlus className='w-4 h-5 mr-1' />REFERRE JOB</DialogTitle>
+                                    <DialogDescription>
+                                        Enter Detail to whom you want to Referre
+                                    </DialogDescription>
+                                </DialogHeader>
+                                <div className='flex flex-col gap-2'>
+                                    <Field>
+                                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                                            <User className="w-4 h-4" />Referre Person Name
+                                        </FieldLabel>
+                                        <Input
+                                            placeholder="Enter Name of Person you want to Referre"
+                                            required
+                                            name="ReferedPersonName"
+                                            value={referenceRequest.ReferedPersonName}
+                                            onChange={handleInputChangeForReferral}
+                                        />
+                                    </Field>
+                                    <Field>
+                                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                                            <Mail className="w-4 h-4" />Referre Person Email
+                                        </FieldLabel>
+                                        <Input
+                                            placeholder="Enter Email of Person you want to Referre"
+                                            required
+                                            name="ReferedPersonEmail"
+                                            value={referenceRequest.ReferedPersonEmail}
+                                            onChange={handleInputChangeForReferral}
+                                        />
+                                    </Field>
+                                    <Field>
+                                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                                            <Text className="w-4 h-4" />Note*
+                                        </FieldLabel>
+                                        <Textarea
+                                            placeholder="Enter Detail About this person"
+                                            required
+                                            name="Note"
+                                            value={referenceRequest.Note}
+                                            onChange={handleInputChangeForReferral}
+                                        />
+                                    </Field>
+                                    <Field>
+                                        <FieldLabel htmlFor="checkout-7j9-card-name-43j">
+                                            <File className="w-4 h-4" />Upload CV*
+                                        </FieldLabel>
+                                        <Input
+                                            type='file'
+                                            accept=".pdf,application/pdf"
+                                            onChange={handleFileChange}
+                                        />
+                                        {fileError && <p className="mt-1 text-sm text-red-500">{fileError}</p>}
+                                        {cv && <p className="mt-1 text-sm text-green-600">✓ {cv.name}</p>}
+                                    </Field>
+                                    <DialogFooter>
+                                        <div className='mt-2 '>
+                                            <Button onClick={handleReferredSubmit} disabled={isPending}>
+                                                <Send /> Send
+                                            </Button>
+                                        </div>
+                                    </DialogFooter>
+                                    <div>
+                                        {
+                                            errors.map(e => (
+                                                <p className='text-red-600 text-sm'>{e}</p>
+                                            ))
+                                        }
+                                    </div>
+                                </div>
+                            </DialogContent>
+                        </Dialog>
+                    </>
+                }
             </TableCell>
         </TableRow>
     )

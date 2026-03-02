@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { AddExpense, GetExpensesCategories } from "../../../api/ExpenseService";
 import { useParams } from "react-router-dom";
 import { toast } from "sonner";
+import { Spinner } from "@/components/ui/spinner";
 
 function ExpenseCreateForm() {
 
@@ -220,7 +221,9 @@ function ExpenseCreateForm() {
                             disabled={isPending}
                             className="w-full rounded-xl bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            Submit
+                            <div className="flex justify-center gap-2">
+                                {isPending && <Spinner className="mt-0.5"/>} Submit
+                            </div>
                         </button>
                     </div>
                 </div>

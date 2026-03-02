@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { Spinner } from '@/components/ui/spinner'
 
 interface ManagerJobCardProp {
   job: JobResponseDto
@@ -41,9 +42,9 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
   useEffect(() => {
     if (isCompleted == true) {
       if (actionType === 'share') {
-        toast.success('Job shared successfully!')
+        // toast.success('Job shared successfully!')
       } else if (actionType === 'refer') {
-        toast.success('Job referred successfully!')
+        // toast.success('Job referred successfully!')
       }
       setReferrenceRequest({
         ReferedPersonName: "",
@@ -250,7 +251,10 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
             </div>
             <DialogFooter>
               <div className='mt-2'>
-                <Button onClick={handleShareSubmit} disabled={isPending}><Send /> Send</Button>
+                <Button onClick={handleShareSubmit} disabled={isPending}>
+                  {isPending ? <Spinner /> : <Send />}
+                  Send
+                </Button>
               </div>
             </DialogFooter>
             {error && <div className='text-sm text-red-600'>{error}</div>}
@@ -330,7 +334,8 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
               <DialogFooter>
                 <div className='mt-2'>
                   <Button onClick={handleReferredSubmit} disabled={isPending}>
-                    <Send /> Send
+                    {isPending ? <Spinner /> : <Send />}
+                    Refere
                   </Button>
                 </div>
               </DialogFooter>

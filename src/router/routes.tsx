@@ -102,8 +102,8 @@ const router = createBrowserRouter([
                             { path: "inappropriate", element: <InappropriatePosts /> },
                             { path: "feed/:id", element: <PostDetails /> },
                             { path: "feed/mypost", element: <MyPosts /> },
+                            { path: "feed/mypost/:id", element: <PostDetails /> },
                             { path: "feed", element: <Posts /> },
-                            { path: "mypost/:id", element: <PostDetails /> },
                         ]
                     },
                     {

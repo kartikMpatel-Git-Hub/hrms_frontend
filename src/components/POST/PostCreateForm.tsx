@@ -10,6 +10,7 @@ import { Alert, AlertDescription, AlertTitle } from "../ui/alert"
 import { AlertCircle, ArrowLeft, Plus, X } from "lucide-react"
 import api from "@/api/Api"
 import { CreatePost } from "@/api/PostService"
+import { Spinner } from "../ui/spinner"
 
 function PostCreateForm() {
     const navigate = useNavigate()
@@ -286,7 +287,7 @@ function PostCreateForm() {
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? "Creating..." : "Create Post"}
+                                {loading ? <div className="flex gap-1"><Spinner className="mt-0.5"/>Creating...</div> : "Create Post"}
                             </Button>
                         </div>
                     </form>

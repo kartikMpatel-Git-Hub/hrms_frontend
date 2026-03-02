@@ -5,7 +5,7 @@ import { Cake, Gift } from "lucide-react"
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import type { DailyCelebrationResponseDto, UpcomingBookingResponseDto } from "@/type/Types"
 import { useNavigate } from "react-router-dom"
-import { toast, Toaster } from "sonner"
+import { Toaster } from "sonner"
 
 function Dashboard() {
 

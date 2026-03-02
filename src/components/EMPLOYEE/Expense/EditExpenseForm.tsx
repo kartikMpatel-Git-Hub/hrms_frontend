@@ -36,7 +36,7 @@ interface EditExpenseFormProps {
     onSuccess?: () => void
 }
 
-function EditExpenseForm({ open, onOpenChange, expense, travelId, onSuccess }: EditExpenseFormProps) {
+function    EditExpenseForm({ open, onOpenChange, expense, travelId, onSuccess }: EditExpenseFormProps) {
     const queryClient = useQueryClient()
 
     const [formData, setFormData] = useState({
