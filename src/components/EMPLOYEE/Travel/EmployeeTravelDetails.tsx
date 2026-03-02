@@ -98,7 +98,7 @@ function EmployeeTravelDetails() {
             <div className="flex items-start gap-3 p-4 bg-muted/50 rounded-lg">
               <IndianRupee className="w-6 h-6 text-muted-foreground mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm text-muted-foreground font-medium mb-1">Budget / Person</p>
+                <p className="text-sm text-muted-foreground font-medium mb-1">Budget / Day</p>
                 <p className="font-semibold">₹{travel.maxAmountLimit.toLocaleString()}</p>
               </div>
             </div>

@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import { Spinner } from '@/components/ui/spinner'
 
 interface EmployeeJobCardProp {
     job: JobResponseDto,
@@ -55,11 +56,6 @@ function EmployeeJobCard({ job, idx, isPending, handleReferred, handleShare, isC
 
     useEffect(() => {
         if (isCompleted == true) {
-            if (actionType === 'share') {
-                toast.success('Job shared successfully!')
-            } else if (actionType === 'refer') {
-                toast.success('Job referred successfully!')
-            }
             setReferrenceRequest({
                 ReferedPersonName: "",
                 ReferedPersonEmail: "",
@@ -264,7 +260,10 @@ function EmployeeJobCard({ job, idx, isPending, handleReferred, handleShare, isC
                         </div>
                         <DialogFooter>
                             <div className='mt-2 '>
-                                <Button onClick={handleShareSubmit} disabled={isPending}><Send /> Send</Button>
+                                <Button onClick={handleShareSubmit} disabled={isPending}>
+                                    {isPending ? <Spinner /> : <Send />}
+                                    Send
+                                </Button>
                             </div>
                         </DialogFooter>
                         {
@@ -340,7 +339,8 @@ function EmployeeJobCard({ job, idx, isPending, handleReferred, handleShare, isC
                             <DialogFooter>
                                 <div className='mt-2 '>
                                     <Button onClick={handleReferredSubmit} disabled={isPending}>
-                                        <Send /> Send
+                                        {isPending ? <Spinner /> : <Send />}
+                                        Refere
                                     </Button>
                                 </div>
                             </DialogFooter>

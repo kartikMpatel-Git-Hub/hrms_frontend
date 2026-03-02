@@ -20,7 +20,7 @@ function TravelDocument() {
   const [isSearching, setIsSearching] = useState<boolean>(false);
   const [paged,setPaged] = useState<PagedRequestDto>({
     pageNumber : 1,
-    pageSize : 1
+    pageSize : 5
   })
 
   const tId = parseInt(travelId || "0", 10);

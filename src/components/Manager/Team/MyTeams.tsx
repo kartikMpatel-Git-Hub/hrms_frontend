@@ -74,7 +74,7 @@ function MyTeams() {
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-4">
           <Users className="h-8 w-8" />
-          <h1 className="text-3xl font-bold">My Team Members</h1>
+          <h1 className="text-3xl font-bold">My Team</h1>
         </div>
         <div className="relative">
           <Search className="absolute left-3 top-3 h-4 w-4 text-gray-400" />

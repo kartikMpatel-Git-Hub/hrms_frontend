@@ -102,8 +102,8 @@ function ManagerJob() {
 
       <Card className="m-2">
         <div className="font-bold text-2xl gap-1 mx-10">
-          <div className="flex justify-center ">
-            <Briefcase className="h-8" /><span>Job List</span>
+          <div className="flex justify-center gap-3">
+            <Briefcase className="h-8" /><span>Job Openings</span>
           </div>
 
         </div>

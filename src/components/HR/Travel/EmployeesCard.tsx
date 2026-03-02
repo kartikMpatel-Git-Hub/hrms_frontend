@@ -3,6 +3,7 @@ import type { Traveler } from '../../../type/Types'
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from '@/components/ui/item'
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 
 
 interface EmployeesCardProps {
@@ -27,7 +28,7 @@ function EmployeesCard({ t, handleAddTraveler, isPending }: EmployeesCardProps) 
                 </ItemContent>
                 <ItemActions>
                     <Button onClick={() => handleAddTraveler(t.id)} disabled={isPending} variant="ghost" size="icon" className="rounded-full">
-                        <PlusIcon />
+                        {isPending ? <Spinner /> : <PlusIcon /> }
                     </Button>
                 </ItemActions>
             </Item>

@@ -39,6 +39,8 @@ function HrUsers() {
 
     useEffect(() => {
         if (data?.data) {
+            console.log(data);
+            
             setUsers(data.data)
             setFilteredUsers(data.data)
         }
