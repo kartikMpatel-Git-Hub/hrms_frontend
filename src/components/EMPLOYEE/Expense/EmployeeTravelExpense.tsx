@@ -28,7 +28,7 @@ function EmployeeTravelExpense() {
         pageSize: 5
     })
 
-    const { isLoading, data } = useQuery({
+    const { data } = useQuery({
         queryKey: ["employee-travel-expense", id,paged],
         queryFn: () => GetEmployeeExpense(Number(id), paged)
     })

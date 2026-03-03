@@ -458,3 +458,15 @@ export interface UserProfileResponseDto {
   designation: string,
   team: UserProfileResponseDto[]
 }
+
+export interface SystemSettingsResponseDto{
+  id : number,
+  birthdayImageUrl : string,
+  anniversaryImageUrl : string,
+  defaultProfileImageUrl : string,
+  defaultHrId? : number,
+  defaultHr? : UserReponseDto,
+  updatedAt : Date,
+  updatedById? : number,
+  updatedBy? : UserReponseDto
+}
