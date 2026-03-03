@@ -112,7 +112,8 @@ function Dashboard() {
                         {celebrations.map((celebration) => (
                             <Card
                                 key={celebration.id}
-                                className={`flex flex-col border-l-4 transition hover:shadow-lg ${getEventAccent(celebration.eventType)}`}
+                                onClick={()=>navigator(`../${celebration.userId}`)}
+                                className={`flex flex-col border-l-4 transition hover:shadow-lg ${getEventAccent(celebration.eventType)} hover:cursor-pointer`}
                             >
                                 <CardHeader className="pb-3">
                                     <div className="mb-2 flex items-center gap-2">

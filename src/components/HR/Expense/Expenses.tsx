@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom"
 import { Skeleton } from "@/components/ui/skeleton"
 import ExpenseCard from "./ExpenseCard"
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination"
+import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 
 
 function Expenses() {
@@ -24,12 +25,17 @@ function Expenses() {
     const [loading, setLoading] = useState(false)
     const [filteredExpense, setFilteredExpense] = useState<TravelerExpenseDto[]>()
     const [filtere, setFiltere] = useState({
-        travel: [] as number[],
-        traveler: [] as number[],
         category: [] as string[],
         status: ["Pending", "Approved", "Rejected"]
     })
     const [search, setSearch] = useState("")
+    const [activeFilters, setActiveFilters] = useState<{
+        status: string | null
+        category: string | null
+    }>({
+        status: null,
+        category: null
+    })
 
     const { data } = useQuery({
         queryKey: ["hr-all-expense",paged],
@@ -39,22 +45,8 @@ function Expenses() {
     useEffect(() => {
         setLoading(true)
         if (data) {
-            if (search.trim() === "") {
-                setExpense(data.data)
-                // console.log(data);
-
-                setFilteredExpense(data.data)
-            } else {
-                const filtered = data?.data.filter(
-                    t =>
-                        t.details.toLowerCase().includes(search.toLowerCase()) ||
-                        t.category.category.toLowerCase().includes(search.toLowerCase())
-                )
-                setFilteredExpense(filtered)
-            }
+            setExpense(data.data)
             setFiltere({
-                travel: Array.from(new Set(data.data.map(e => e.travelId))),
-                traveler: Array.from(new Set(data.data.map(e => e.travelerId))),
                 category: Array.from(new Set(data.data.map(e => e.category.category))),
                 status: ["Pending", "Approved", "Rejected"]
             })
@@ -62,9 +54,28 @@ function Expenses() {
         setTimeout(() => {
             setLoading(false)
         }, 500);
-    }, [data, search])
+    }, [data])
 
+    useEffect(() => {
+        if (!data) return
+        let filtered = data.data
 
+        if (search.trim() !== "") {
+            filtered = filtered.filter(
+                t =>
+                    t.details.toLowerCase().includes(search.toLowerCase()) ||
+                    t.category.category.toLowerCase().includes(search.toLowerCase())
+            )
+        }
+        if (activeFilters.status) {
+            filtered = filtered.filter(e => e.status === activeFilters.status)
+        }
+        if (activeFilters.category) {
+            filtered = filtered.filter(e => e.category.category === activeFilters.category)
+        }
+
+        setFilteredExpense(filtered)
+    }, [data, search, activeFilters])
 
     const handleOpenAddForm = () => {
         navigator("./category/add")
@@ -74,19 +85,8 @@ function Expenses() {
         navigator("./category")
     }
 
-    const handleFilterChange = (type: string, value: string | number) => {
-        let filtered = data?.data
-        // if (type === "travel") {
-        //     filtered = filtered?.filter(e => e.travelId === value)
-        // } else if (type === "traveler") {
-        //     filtered = filtered?.filter(e => e.travelerId === value)
-        // }
-        // else if (type === "category") {
-        //     filtered = filtered?.filter(e => e.category.category === value)
-        // } else if (type === "status") {
-        //     filtered = filtered?.filter(e => e.status == value)
-        // }
-        setFilteredExpense(filtered)
+    const handleFilterChange = (type: string, value: string | number | null) => {
+        setActiveFilters(prev => ({ ...prev, [type]: value || null }))
     }
 
     return (
@@ -112,12 +112,15 @@ function Expenses() {
                     </InputGroupAddon>
                     <InputGroupAddon align="inline-end">{filteredExpense?.length || 0} Results</InputGroupAddon>
                 </InputGroup>
-                {/* <Card className="grid grid-cols-4 gap-5 p-2">
+                <Card className="grid grid-cols-2 gap-5 p-2">
                     <div>
                         <Combobox onValueChange={(value) => handleFilterChange("status", String(value))}>
                             <ComboboxInput placeholder="Select a Status" />
                             <ComboboxContent>
                                 <ComboboxList>
+                                    <ComboboxItem key="all-status" value="">
+                                        All
+                                    </ComboboxItem>
                                     {filtere.status.map((item) => (
                                         <ComboboxItem key={item} value={item}>
                                             {item}
@@ -128,38 +131,13 @@ function Expenses() {
                         </Combobox>
                     </div>
                     <div>
-                        <Combobox onValueChange={(value) => handleFilterChange("travel", Number(value))}>
-                            <ComboboxInput placeholder="Select a Travel" />
-                            <ComboboxContent>
-                                <ComboboxList>
-                                    {filtere.travel.map((item) => (
-                                        <ComboboxItem key={item} value={item}>
-                                            {item}
-                                        </ComboboxItem>
-                                    ))}
-                                </ComboboxList>
-                            </ComboboxContent>
-                        </Combobox>
-                    </div>
-                    <div>
-                        <Combobox onValueChange={(value) => handleFilterChange("traveler", Number(value))}>
-                            <ComboboxInput placeholder="Select a Traveler" />
-                            <ComboboxContent>
-                                <ComboboxList>
-                                    {filtere.traveler.map((item) => (
-                                        <ComboboxItem key={item} value={item}>
-                                            {item}
-                                        </ComboboxItem>
-                                    ))}
-                                </ComboboxList>
-                            </ComboboxContent>
-                        </Combobox>
-                    </div>
-                    <div>
                         <Combobox onValueChange={(value) => handleFilterChange("category", String(value))}>
-                            <ComboboxInput placeholder="Select a Category" onChange={() => console.log("Category Changed")} />
+                            <ComboboxInput placeholder="Select a Category" />
                             <ComboboxContent>
-                                <ComboboxList >
+                                <ComboboxList>
+                                    <ComboboxItem key="all-category" value="">
+                                        All
+                                    </ComboboxItem>
                                     {filtere.category.map((item) => (
                                         <ComboboxItem key={item} value={item}>
                                             {item}
@@ -169,7 +147,7 @@ function Expenses() {
                             </ComboboxContent>
                         </Combobox>
                     </div>
-                </Card> */}
+                </Card>
                 <Table>
                     <TableHeader>
                         <TableRow>

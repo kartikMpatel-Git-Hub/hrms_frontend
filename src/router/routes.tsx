@@ -55,6 +55,7 @@ import EmployeeTravelDocuments from '@/components/EMPLOYEE/Travel/EmployeeTravel
 import UserProfile from '@/components/utility/UserProfile'
 import JobToReview from '@/components/utility/JobToReview'
 import JobReferrals from '@/components/utility/JobReferrals'
+import SystemSettings from '@/components/HR/SystemSettings/SystemSettings'
 
 const router = createBrowserRouter([
     {
@@ -161,6 +162,7 @@ const router = createBrowserRouter([
                             { path: ":id/profile", element: <UserProfile /> }
                         ]
                     },
+                    { path: "system-settings", element: <SystemSettings /> },
                     { path: "notification", element: <Notifications /> },
                     { path: "*", element: <NotFound /> }
                 ]

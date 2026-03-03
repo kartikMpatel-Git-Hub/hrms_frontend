@@ -8,7 +8,7 @@ import {
     SidebarMenuItem,
     SidebarMenuBadge,
 } from "@/components/ui/sidebar"
-import { Bell, BellRing, Briefcase, Building2, ChartNetwork, Gamepad2, HomeIcon, Images, IndianRupeeIcon, LogOut, TicketsPlane, UserCircle2Icon, Users } from "lucide-react"
+import { Bell, BellRing, Briefcase, Building2, ChartNetwork, Gamepad2, HomeIcon, Images, IndianRupeeIcon, LogOut, Settings, TicketsPlane, UserCircle2Icon, Users } from "lucide-react"
 import { NavLink, useNavigate } from "react-router"
 import { useAuth } from "@/context/AuthContext"
 import { useQuery } from "@tanstack/react-query"
@@ -114,10 +114,10 @@ export function AppSidebarHr() {
                         <SidebarMenuItem className="my-2">
                             <SidebarMenuButton className="my-2" asChild>
                                 <NavLink to={"./notification"} className="relative">
-                                <div className="flex">
-                                    <BellRing className="w-4 h-4"/>
-                                    <div className="font-bold">{count && count > 9 ? "9+" : count}</div>
-                                </div>
+                                    <div className="flex">
+                                        <BellRing className="w-4 h-4" />
+                                        <div className="font-bold">{count && count > 9 ? "9+" : count}</div>
+                                    </div>
                                     <span>Notification</span>
                                 </NavLink>
                             </SidebarMenuButton>
@@ -134,6 +134,17 @@ export function AppSidebarHr() {
                                 to={"./organization-chart"}
                             >
                                 <ChartNetwork className="w-4 h-4" /> <span>Organization Chart</span>
+                            </NavLink>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton asChild>
+                            <NavLink
+                                
+                                className={`flex gap-2 w-full rounded-md`}
+                                to={"./system-settings"}
+                            >
+                                <Settings className="w-4 h-4" /> <span>System Settings</span>
                             </NavLink>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

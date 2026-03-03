@@ -6,7 +6,6 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-    SidebarMenuBadge,
 } from "@/components/ui/sidebar"
 import { Bell, BellRing, Briefcase, ChartNetwork, Gamepad2, HomeIcon, Images, LogOut, UserCircle2Icon, Users } from "lucide-react"
 import { NavLink, useNavigate } from "react-router"
