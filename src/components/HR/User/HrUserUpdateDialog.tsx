@@ -97,7 +97,7 @@ function HrUserUpdateDialog({ open, onOpenChange, user }: HrUserUpdateDialogProp
             onOpenChange(false)
         },
         onError: (error: any) => {
-            const errorMsg = error?.response?.data?.message || "Failed to update user"
+            const errorMsg = error?.error?.details || "Failed to update user"
             toast.error(errorMsg)
             setFormErrors({ submit: errorMsg })
         },
@@ -226,6 +226,7 @@ function HrUserUpdateDialog({ open, onOpenChange, user }: HrUserUpdateDialogProp
                             placeholder="Enter email address"
                             value={formData.email}
                             onChange={handleInputChange}
+                            disabled={true}
                             className={formErrors.email ? "border-red-500" : ""}
                         />
                         {formErrors.email && (

@@ -205,7 +205,7 @@ function Dashboard() {
                                             <span className="font-semibold text-foreground">Time:</span> {booking.startTime.substring(0, 5)} - {booking.endTime.substring(0, 5)}
                                         </div>
                                         <div className="text-sm text-muted-foreground">
-                                            <span className="font-semibold text-foreground">Players:</span> {booking.playerCount}
+                                            <span className="font-semibold text-foreground">Players:</span> {booking.playerCount+1}
                                         </div>
                                         <div className="text-xs uppercase tracking-wide text-muted-foreground">
                                             Status: {booking.status}

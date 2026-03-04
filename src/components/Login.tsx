@@ -20,7 +20,7 @@ function Login() {
           navigate("/manager/dashboard");
           break;
         case "ADMIN":
-          navigate("/Welcome");
+          navigate("/admin/dashboard");
           break;
         default:
           navigate("/");

@@ -218,6 +218,7 @@ function EmployeeGameDetail() {
                                 onBook={handleBookSlot}
                                 onViewWaitlist={handleViewWaitlist}
                                 onViewDetails={handleViewDetails}
+                                onDelete={() => {}}
                             />
                         ))}
                     </div>

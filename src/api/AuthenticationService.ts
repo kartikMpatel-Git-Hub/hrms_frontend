@@ -32,3 +32,8 @@ export const ForgetPasswordService = async (email: string) => {
     const response = await api.post(`authentication/forget-password`, { email })
     return response.data
 }
+
+export const ChangePasswordService = async (data: { email: string; currentPassword: string; newPassword: string }) => {
+    const response = await api.put(`authentication/change-password`, data)
+    return response.data
+}

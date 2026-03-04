@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { use, useState } from "react"
 import type { ExpenseStatusCreateDto, TravelerExpenseDto } from "../../../type/Types"
 import { ChangeExpenseStatus } from "../../../api/ExpenseService"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Table, TableCell, TableRow } from "@/components/ui/table"
+import { useAuth } from "@/context/AuthContext"
 
 function ExpenseCard({ expense, travelId, travelerId, idx }: {
     expense: TravelerExpenseDto,
@@ -19,6 +20,7 @@ function ExpenseCard({ expense, travelId, travelerId, idx }: {
         status: expense.status.toUpperCase() || "REJECTED",
         remarks: expense.remarks || ""
     })
+    const { user } = useAuth()
 
     const queryClient = useQueryClient()
     const [isEditOpen, setIsEditOpen] = useState<boolean>(false)
@@ -65,59 +67,62 @@ function ExpenseCard({ expense, travelId, travelerId, idx }: {
             <TableRow>
                 <TableCell>{idx + 1}.</TableCell>
                 <TableCell>{expense.details}</TableCell>
-                <TableCell className="flex"><IndianRupee className="w-4"/><span>{expense.amount}</span></TableCell>
+                <TableCell className="flex"><IndianRupee className="w-4" /><span>{expense.amount}</span></TableCell>
                 <TableCell>{expense.expenseDate.toString().substring(0, 10)}</TableCell>
                 <TableCell><span className={`${expense.status === "Approved" ? "text-green-500" : expense.status === "Rejected" ? "text-red-500" : "text-yellow-500"}`}>{expense.status}</span></TableCell>
                 <TableCell className="flex gap-2">
-                    <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
-                        <DialogTrigger asChild>
-                            <Button disabled={expense.status !== "Pending"}>
-                                <Edit />
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent className="sm:max-w-sm">
-                            <DialogHeader>
-                                <DialogTitle>Edit Expense Status</DialogTitle>
-                            </DialogHeader>
-                            <div className="mt-2">
-                                <label className="font-bold italic">Change Status:</label>
-                                <select
-                                    className="border-2 w-full p-2 rounded"
-                                    name="status"
-                                    value={expenseStatus.status}
-                                    onChange={handleInputChange}
-                                >
-                                    <option value="PENDING">Pending</option>
-                                    <option value="APPROVED">Approved</option>
-                                    <option value="REJECTED">Rejected</option>
-                                </select>
-                                {expenseStatus.status === "REJECTED" && (
-                                    <div className="mt-2">
-                                        <label className="font-bold italic">Remarks: <span className="text-red-600">*</span></label>
-                                        <textarea
-                                            className="border-2 w-full p-2 rounded"
-                                            name="remarks"
-                                            value={expenseStatus.remarks || ""}
-                                            onChange={handleInputChange}
-                                            placeholder="Enter reason for rejection..."
-                                            rows={3}
-                                        />
-                                    </div>
-                                )}
-                                <Button className="mt-2" onClick={handleApplyChanges} disabled={isPending}>
-                                    Apply Changes
+                    {
+                        user?.role.toUpperCase() == "HR" &&
+                        <Dialog open={isEditOpen} onOpenChange={setIsEditOpen}>
+                            <DialogTrigger asChild>
+                                <Button disabled={expense.status !== "Pending"}>
+                                    <Edit />
                                 </Button>
-                                {
-                                    error && (
-                                        <div className="flex items-center gap-2 mt-2 text-red-600">
-                                            <CircleAlert className="w-4 h-4" />
-                                            <span>{error}</span>
+                            </DialogTrigger>
+                            <DialogContent className="sm:max-w-sm">
+                                <DialogHeader>
+                                    <DialogTitle>Edit Expense Status</DialogTitle>
+                                </DialogHeader>
+                                <div className="mt-2">
+                                    <label className="font-bold italic">Change Status:</label>
+                                    <select
+                                        className="border-2 w-full p-2 rounded"
+                                        name="status"
+                                        value={expenseStatus.status}
+                                        onChange={handleInputChange}
+                                    >
+                                        <option value="PENDING">Pending</option>
+                                        <option value="APPROVED">Approved</option>
+                                        <option value="REJECTED">Rejected</option>
+                                    </select>
+                                    {expenseStatus.status === "REJECTED" && (
+                                        <div className="mt-2">
+                                            <label className="font-bold italic">Remarks: <span className="text-red-600">*</span></label>
+                                            <textarea
+                                                className="border-2 w-full p-2 rounded"
+                                                name="remarks"
+                                                value={expenseStatus.remarks || ""}
+                                                onChange={handleInputChange}
+                                                placeholder="Enter reason for rejection..."
+                                                rows={3}
+                                            />
                                         </div>
-                                    )
-                                }
-                            </div>
-                        </DialogContent>
-                    </Dialog>
+                                    )}
+                                    <Button className="mt-2" onClick={handleApplyChanges} disabled={isPending}>
+                                        Apply Changes
+                                    </Button>
+                                    {
+                                        error && (
+                                            <div className="flex items-center gap-2 mt-2 text-red-600">
+                                                <CircleAlert className="w-4 h-4" />
+                                                <span>{error}</span>
+                                            </div>
+                                        )
+                                    }
+                                </div>
+                            </DialogContent>
+                        </Dialog>
+                    }
                     <Dialog>
                         <DialogTrigger asChild>
                             <Button>

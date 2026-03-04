@@ -83,7 +83,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = async (credentials: LoginRequest) => {
     setAuthError(null);
     const res = await loginMutateAsync(credentials);
-    console.log(res);
     return { id: res.id, email: res.email, role: res.role } as User;
   };
 

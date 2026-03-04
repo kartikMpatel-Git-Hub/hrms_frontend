@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router'
 import Login from '../components/Login'
 import NotFound from '../components/NotFound'
 import ForgetPassword from '../components/ForgetPassword'
+import ChangePassword from '../components/ChangePassword'
 import HrLayout from '../components/HR/HrLayout'
 import HrTravel from '../components/HR/HrTravel'
 import TravelDetail from '../components/HR/Travel/TravelDetail'
@@ -56,6 +57,11 @@ import UserProfile from '@/components/utility/UserProfile'
 import JobToReview from '@/components/utility/JobToReview'
 import JobReferrals from '@/components/utility/JobReferrals'
 import SystemSettings from '@/components/HR/SystemSettings/SystemSettings'
+import AdminLayout from '@/components/ADMIN/AdminLayout'
+import AdminUsers from '@/components/ADMIN/User/AdminUsers'
+import AdminUserAddForm from '@/components/ADMIN/User/AdminUserAddForm'
+import AdminTravels from '@/components/ADMIN/Travel/AdminTravels'
+import AdminJobs from '@/components/ADMIN/Job/AdminJobs'
 
 const router = createBrowserRouter([
     {
@@ -64,6 +70,7 @@ const router = createBrowserRouter([
         children: [
             { index: true, element: <Login /> },
             { path: "forget-password", element: <ForgetPassword /> },
+            { path: "change-password", element: <ChangePassword /> },
             { path: "Welcome", element: <Welcome /> },
             { path: "*", element: <NotFound /> },
             {
@@ -111,10 +118,10 @@ const router = createBrowserRouter([
                         path: "job",
                         children: [
                             { index: true, element: <HrJobs /> },
-                            { path : "opportunities", element: <HrJobs /> },
+                            { path: "opportunities", element: <HrJobs /> },
                             { path: ":id", element: <HrJobDetail /> },
-                            { path : "review", element: <JobToReview /> },
-                            { path : "review/:jobId", element: <JobReferrals /> },
+                            { path: "review", element: <JobToReview /> },
+                            { path: "review/:jobId", element: <JobReferrals /> },
                             { path: "add", element: <HrJobCreateForm /> },
                             { path: ":id/referrals", element: <HrJobReferrals /> },
                             { path: ":id/shared", element: <HrJobShared /> },
@@ -191,8 +198,8 @@ const router = createBrowserRouter([
                         errorElement: <NotFound />,
                         children: [
                             { index: true, element: <EmployeeJob /> },
-                            { path : "review", element: <JobToReview /> },
-                            { path : "review/:jobId", element: <JobReferrals /> },
+                            { path: "review", element: <JobToReview /> },
+                            { path: "review/:jobId", element: <JobReferrals /> },
                         ]
                     },
                     {
@@ -242,8 +249,8 @@ const router = createBrowserRouter([
                         errorElement: <NotFound />,
                         children: [
                             { index: true, element: <ManagerJob /> },
-                            { path : "review", element: <JobToReview /> },
-                            { path : "review/:jobId", element: <JobReferrals /> },
+                            { path: "review", element: <JobToReview /> },
+                            { path: "review/:jobId", element: <JobReferrals /> },
                         ]
                     },
                     {
@@ -287,6 +294,88 @@ const router = createBrowserRouter([
                         ]
                     },
                     { path: "*", element: <NotFound /> }
+                ]
+            },
+            {
+                path: 'admin',
+                element: <AdminLayout />,
+                errorElement: <NotFound />,
+                children: [
+                    { index: true, path: "dashboard", element: <Dashboard /> },
+                    {
+                        path: "post",
+                        errorElement: <NotFound />,
+                        children: [
+                            { index: true, element: <Posts /> },
+                            { path: "mypost", element: <MyPosts /> },
+                            { path: "mypost/:id", element: <PostDetails /> },
+                            { path: "create", element: <PostCreateForm /> },
+                            { path: ":id", element: <PostDetails /> },
+                        ]
+                    },
+                    { path: ":id", element: <UserProfile /> },
+                    {
+                        path: "game",
+                        errorElement: <NotFound />,
+                        children: [
+                            { index: true, element: <ManagerGames /> },
+                            { path: ":id/slots", element: <GameDetail /> },
+                            { path: ":id/slots/:slotId/waitlist", element: <GameWaitlist /> },
+                            { path: ":id/slots/:slotId/details", element: <GameSlotDetail /> },
+                        ]
+                    },
+                    {
+                        path: "organization-chart",
+                        errorElement: <NotFound />,
+                        children: [
+                            { index: true, element: <EmployeeOrganizationChart /> },
+                            { path: ":id", element: <EmployeeChart /> },
+                            { path: ":id/profile", element: <UserProfile /> }
+                        ]
+                    },
+                    {
+                        path: "department",
+                        children: [
+                            { index: true, element: <Department /> },
+                            { path: "add", element: <DepartmentForm /> },
+                        ]
+                    },
+                    { path: "system-settings", element: <SystemSettings /> },
+                    {
+                        path: "user",
+                        children: [
+                            { index: true, element: <AdminUsers /> },
+                            { path: ":id", element: <UserProfile /> },
+                            { path: "add", element: <AdminUserAddForm /> }
+                        ]
+                    },
+                    {
+                        path: "job",
+                        errorElement: <NotFound />,
+                        children: [
+                            { index: true, element: <AdminJobs /> },
+                            { path: ":id", element: <HrJobDetail /> },
+                            { path: "review", element: <JobToReview /> },
+                            { path: "review/:jobId", element: <JobReferrals /> },
+                            { path: ":id/referrals", element: <HrJobReferrals /> },
+                            { path: ":id/shared", element: <HrJobShared /> },
+                        ]
+                    },
+                    {
+                        path: "travel",
+                        errorElement: <NotFound />,
+                        children: [
+                            { index: true, element: <AdminTravels /> },
+                            {
+                                path: ":id",
+                                children: [
+                                    { index: true, element: <TravelDetail /> },
+                                    { path: "traveler/:travelerId/expense", element: <TravelTravelerExpense /> },
+                                    { path: "traveler/:travelerId/document", element: <HrTravelDocuments /> }
+                                ]
+                            },
+                        ]
+                    },
                 ]
             }
         ]

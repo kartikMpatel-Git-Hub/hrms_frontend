@@ -25,6 +25,11 @@ export const GetAllJob = async ({ pageNumber = 1, pageSize = 10 }: PagedRequestD
     return response.data
 }
 
+export const GetAllJobForAdmin = async({ pageNumber = 1, pageSize = 10 }: PagedRequestDto): Promise<PagedResponse<JobResponseDto>> => {
+    const response = await api.get<PagedResponse<JobResponseDto>>(`/job/all?pageNumber=${pageNumber}&pageSize=${pageSize}`)
+    return response.data
+}
+
 export const GetJobsToReview = async ({ pageNumber = 1, pageSize = 10 }: PagedRequestDto): Promise<PagedResponse<JobResponseDto>> => {
     const response = await api.get<PagedResponse<JobResponseDto>>(`/job/review?pageNumber=${pageNumber}&pageSize=${pageSize}`)
     return response.data

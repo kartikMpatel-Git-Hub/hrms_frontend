@@ -71,6 +71,7 @@ export function LoginForm({
         case "HR": navigate("/hr/dashboard"); break;
         case "EMPLOYEE": navigate("/employee/dashboard"); break;
         case "MANAGER": navigate("/manager/dashboard"); break;
+        case "ADMIN": navigate("/admin/dashboard"); break;
         default: navigate("./")
       }
     } catch (error) {
@@ -113,19 +114,31 @@ export function LoginForm({
               <Field>
                 <div className="flex items-center">
                   <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <button
-                    type="button"
-                    onClick={() => navigate('/forget-password')}
-                    className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                  >
-                    Forgot your password?
-                  </button>
+
                 </div>
                 <Input id="password" type="password" required onChange={handleChangeEvent} name="password" />
               </Field>
               <Field>
                 <Button type="submit" disabled={isAuthenticating}>Login</Button>
               </Field>
+              <div>
+                <div className="flex flex-col">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/forget-password')}
+                    className="hover:underline hover:cursor-pointer"
+                  >
+                    Forgot your password?
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/change-password')}
+                    className="hover:underline hover:cursor-pointer"
+                  >
+                    Change password
+                  </button>
+                </div>
+              </div>
             </FieldGroup>
           </form>
         </CardContent>
