@@ -130,7 +130,7 @@ function JobReferralCard({ referral, idx, handleStatusChange, isPending }: { ref
                     </DialogContent>
                 </Dialog>
                 {
-                    (referral?.status == "Pending" || user?.role.toLowerCase() == 'hr') &&
+                    ((referral?.status == "Pending" || user?.role.toLowerCase() == 'hr') && user?.role.toLowerCase() !== 'admin') &&
                     <Dialog>
                         <DialogTrigger asChild>
                             <Button disabled={isPending}>

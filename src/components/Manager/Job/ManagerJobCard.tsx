@@ -5,12 +5,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { useEffect, useState, type ChangeEvent } from 'react'
 import { Field, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { toast } from 'sonner'
 import { Textarea } from '@/components/ui/textarea'
 import { TableCell, TableRow } from '@/components/ui/table'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { Spinner } from '@/components/ui/spinner'
+import { useAuth } from '@/context/AuthContext'
+import { useNavigate } from 'react-router-dom'
 
 interface ManagerJobCardProp {
   job: JobResponseDto
@@ -29,9 +30,11 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
     ReferedPersonEmail: "",
     Note: ""
   })
+  const navigator = useNavigate()
   const [cv, setCv] = useState<File | null>(null)
   const [errors, setErrors] = useState<string[]>([])
   const [actionType, setActionType] = useState<'share' | 'refer' | null>(null)
+  const {user} = useAuth()
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -137,8 +140,13 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
       <TableCell>{job.title}</TableCell>
       <TableCell>{job.jobRole}</TableCell>
       <TableCell>{job.place}</TableCell>
-      <TableCell>{job.isActive ? "Active" : "Closed"}</TableCell>
+      <TableCell className='font-bold'>{job.isActive ? <span className='text-green-600'>Active</span> : <span className='text-red-600'>Inactive</span>}</TableCell>
       <TableCell className='flex gap-2'>
+        {
+          user?.role.toLowerCase() == "admin" 
+          ?
+          <Button onClick={() => navigator(`./${job.id}`)} ><Eye /></Button>
+          :
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="outline" title='View Job Details'>
@@ -217,6 +225,7 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
             </div>
           </DialogContent>
         </Dialog>
+        }
 
         <Dialog>
           <DialogTrigger asChild>
@@ -327,6 +336,7 @@ function ManagerJobCard({ job, idx, isPending, handleReferred, handleShare, isCo
                 <Input
                   id="refer-cv"
                   type='file'
+                  accept=".pdf,application/pdf"
                   onChange={handleFileChange}
                 />
               </Field>

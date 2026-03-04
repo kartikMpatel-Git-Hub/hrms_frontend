@@ -4,8 +4,14 @@ import api from "./Api";
 export const GetHrTravel = async ({ pageNumber = 1, pageSize = 10 }): Promise<PagedResponse<TravelResponse>> => {
     const response = await api.get<PagedResponse<TravelResponse>>(`/travel/hr?PageSize=${pageSize}&PageNumber=${pageNumber}`)
     return response.data
-
 }
+
+
+export const GetAllTravel = async ({ pageNumber = 1, pageSize = 10 }): Promise<PagedResponse<TravelResponse>> => {
+    const response = await api.get<PagedResponse<TravelResponse>>(`/travel?PageSize=${pageSize}&PageNumber=${pageNumber}`)
+    return response.data
+}
+
 export const GetEmployeeTravel = async ({ pageNumber = 1, pageSize = 10 }): Promise<PagedResponse<TravelResponse>> => {
     const response = await api.get<PagedResponse<TravelResponse>>(`/travel/employee?PageSize=${pageSize}&PageNumber=${pageNumber}`)
     return response.data

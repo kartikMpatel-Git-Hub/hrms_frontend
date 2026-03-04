@@ -16,9 +16,11 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableCell, TableRow, TableHeader, TableBody } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/context/AuthContext";
 
 function TravelDetail() {
     const { id } = useParams<number | any>()
+    const {user} = useAuth()
     const [travel, setTravel] = useState<TravelResponseWithTraveler>()
     const [searchTerm, setSearchTerm] = useState('');
     const [travelers, setTravelers] = useState<Traveler[]>();
@@ -92,7 +94,12 @@ function TravelDetail() {
             return
         navigator(`./traveler/${travelerId}/document`)
     }
-
+    const isPossible = () => {
+        if(new Date() < new Date(travel?.startDate || "") && user?.role.toLowerCase() === "hr"){
+            return true;
+        }
+        return false;
+    }
     if (isLoading)
         return (
             <div className="flex justify-center p-6">
@@ -165,7 +172,7 @@ function TravelDetail() {
                     </Table>
                 </div>
                 {
-                    new Date() < new Date(travel?.startDate || "") &&
+                    isPossible() &&
                     <div>
                         <div className="flex justify-center p-3 font-bold text-2xl border-t-2 border-b-2 border-border m-3">
                             Search Traveler

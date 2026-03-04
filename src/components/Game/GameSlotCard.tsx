@@ -16,7 +16,7 @@ interface GameSlotCardProps {
 
 function GameSlotCard({ slot, onBook, onViewWaitlist, onViewDetails, onDelete, isDeleting }: GameSlotCardProps) {
     const { user } = useAuth();
-    const isHR = user?.role?.toLowerCase() === "hr";
+    const isAuthority = user?.role?.toLowerCase() === "hr" || user?.role?.toLowerCase() === "admin" ;
     const formatTime = (time: string) => time.substring(0, 5);
 
     const getStatusBadge = (status: string) => {
@@ -35,7 +35,7 @@ function GameSlotCard({ slot, onBook, onViewWaitlist, onViewDetails, onDelete, i
     };
 
     function isPossible() {
-        if (isHR && (slot.status.toLowerCase() === "available" || slot.status.toLowerCase() === "completed")) {
+        if (isAuthority && (slot.status.toLowerCase() === "available" || slot.status.toLowerCase() === "completed")) {
             return true;
         }
         return false;

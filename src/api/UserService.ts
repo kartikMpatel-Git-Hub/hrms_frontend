@@ -10,6 +10,10 @@ export const GetAllUsers = async (): Promise<UserReponseDto[]> => {
     const response = await api.get<UserReponseDto[]>(`/user`)
     return response.data
 }
+export const GetAllUserWithPaged = async ({pageNumber,pageSize}:PagedRequestDto): Promise<PagedResponse<UserReponseDto>> => {
+    const response = await api.get<PagedResponse<UserReponseDto>>(`/user?PageNumber=${pageNumber}&PageSize=${pageSize}`)
+    return response.data
+}
 
 export const GetUserForHr = async (paged: PagedRequestDto): Promise<PagedResponse<UserReponseDto>> => {
     const response = await api.get<PagedResponse<UserReponseDto>>(`/user/user-hr?PageNumber=${paged.pageNumber}&PageSize=${paged.pageSize}`)

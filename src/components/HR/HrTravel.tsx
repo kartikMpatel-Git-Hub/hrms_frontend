@@ -125,13 +125,6 @@ function HrTravel() {
             </TableBody>
           </Table>
         </div>
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 m-3">
-          {
-            travels?.map((t)=>(
-              <TravelCard travel={t} key={t.id} />
-            ))
-          }
-        </div> */}
       </Card>
       {data && data.totalPages >= 1 && (
         <div className="mt-8 flex justify-center">

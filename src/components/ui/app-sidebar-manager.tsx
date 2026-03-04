@@ -7,7 +7,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { Bell, BellRing, Briefcase, ChartNetwork, Gamepad2, HomeIcon, Images, LogOut, UserCircle2Icon, Users } from "lucide-react"
+import { BellRing, Briefcase, ChartNetwork, Gamepad2, HomeIcon, Images, LogOut, Users } from "lucide-react"
 import { NavLink, useNavigate } from "react-router"
 import { useAuth } from "@/context/AuthContext"
 import { useQuery } from "@tanstack/react-query"
