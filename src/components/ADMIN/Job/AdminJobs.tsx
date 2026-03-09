@@ -122,6 +122,7 @@ function AdminJobs() {
                             <TableCell>Title</TableCell>
                             <TableCell>Role</TableCell>
                             <TableCell>Place</TableCell>
+                            
                             <TableCell>Status</TableCell>
                             <TableCell>Action</TableCell>
                         </TableHeader>
